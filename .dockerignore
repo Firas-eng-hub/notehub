@@ -1,0 +1,11 @@
+.git/
+.venv/
+.playwright-cli/
+__pycache__/
+*.pyc
+db.json
+db.json.tmp
+docs/
+video/
+solution/
+*.md

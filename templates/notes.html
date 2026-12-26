@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoteHub — {{ username }}</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span>
+      <span class="brand__name">Note<b>Hub</b></span>
+    </a>
+    <div class="topbar__right">
+      <span class="whoami">Signed in as <b>{{ username }}</b></span>
+      <a class="btn btn--ghost btn--sm" href="/logout">Log out</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <form id="noteForm" class="composer">
+      <input name="title" placeholder="Title" aria-label="Note title">
+      <textarea name="content" placeholder="Write a note…" aria-label="Note content"></textarea>
+      <div class="composer__bar">
+        <span class="composer__hint">Saved privately to your account.</span>
+        <button class="btn btn--primary" type="submit">Save note</button>
+      </div>
+    </form>
+
+    <div class="section-head">
+      <h2>My notes</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="list" class="notes-grid"></div>
+  </main>
+
+  <script>
+    const list  = document.getElementById('list');
+    const count = document.getElementById('count');
+
+    function load() {
+      fetch('/api/notes').then(r => r.json()).then(notes => {
+        count.textContent = notes.length + (notes.length === 1 ? ' note' : ' notes');
+        if (!notes.length) {
+          list.innerHTML = '';
+          list.insertAdjacentHTML('beforeend',
+            '<div class="empty">No notes yet — write your first one above.</div>');
+          return;
+        }
+        // VULNERABLE (by design): raw note title/content concatenated into innerHTML.
+        list.innerHTML = '';
+        notes.forEach(n => {
+          list.innerHTML +=
+            '<article class="note">' +
+              '<h3>' + n.title + '</h3>' +
+              '<p>' + n.content + '</p>' +
+              '<div class="note__foot">' +
+                '<span class="note__id">#' + n.id + '</span>' +
+                '<button class="btn btn--link btn--sm" onclick="report(' + n.id + ')">Report</button>' +
+              '</div>' +
+            '</article>';
+        });
+      });
+    }
+
+    function report(id) {
+      fetch('/api/report', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ note_id: id })
+      }).then(() => alert('Reported to admin — the bot will review it shortly.'));
+    }
+
+    document.getElementById('noteForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const f = e.target;
+      fetch('/api/notes', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title: f.title.value, content: f.content.value })
+      }).then(() => { f.reset(); load(); });
+    });
+
+    load();
+  </script>
+</body>
+</html>

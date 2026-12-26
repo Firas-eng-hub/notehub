@@ -1,0 +1,31 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "adm_9f3c1e7b_v3ryS3cret"
+    },
+    {
+      "id": 2,
+      "username": "student",
+      "password": "student123"
+    }
+  ],
+  "notes": [
+    {
+      "id": 1,
+      "user_id": 1,
+      "title": "Prod secrets — do not share",
+      "content": "Prod DB: postgres://admin:S3cret_Pr0d_9f3c@db.notehub.internal:5432/notehub  |  Stripe (live): sk_live_FAKE_FOR_LAB_USE  |  admin recovery code: r3cover-2f9c41"
+    },
+    {
+      "id": 2,
+      "user_id": 2,
+      "title": "Hello",
+      "content": "my first note"
+    }
+  ],
+  "reports": [],
+  "next_note_id": 3,
+  "next_report_id": 1
+}

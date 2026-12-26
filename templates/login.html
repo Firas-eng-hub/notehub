@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoteHub — Sign in</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="login">
+    <div class="login__card">
+      <div class="login__head">
+        <a class="brand" href="/">
+          <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span>
+          <span class="brand__name">Note<b>Hub</b></span>
+        </a>
+        <p class="login__sub">Your notes, in one quiet place.</p>
+      </div>
+      <form method="post" action="/login">
+        <div class="field">
+          <label for="u">Username</label>
+          <input id="u" name="username" autocomplete="username" autofocus>
+        </div>
+        <div class="field">
+          <label for="p">Password</label>
+          <input id="p" name="password" type="password" autocomplete="current-password">
+        </div>
+        <button class="btn btn--primary" type="submit">Sign in</button>
+        {% if error %}<p class="error">{{ error }}</p>{% endif %}
+      </form>
+      <p class="demo-hint">Lab account — <code>student</code> / <code>student123</code></p>
+    </div>
+  </div>
+</body>
+</html>

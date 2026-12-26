@@ -1,0 +1,23 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Lab state, created from db.seed.json on first run
+db.json
+db.json.tmp
+solution/*.out
+
+# Local tooling
+.env*
+.claude/
+.playwright-cli/
+
+# Video: keep the source, not the caches, renders and working notes
+video/.hyperframes/
+video/.thumbnails/
+video/renders/
+video/AGENTS.md
+video/CLAUDE.md
+video/BRIEF.md
+video/SPEC.md

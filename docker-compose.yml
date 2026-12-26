@@ -1,0 +1,12 @@
+services:
+  notehub:
+    build: .
+    image: notehub-lab
+    # Published on localhost only: the app is vulnerable on purpose.
+    ports:
+      - "127.0.0.1:5000:5000"   # the app
+      - "127.0.0.1:8000:8000"   # the attacker's collector
+    environment:
+      HOST: 0.0.0.0             # inside the container only
+      ADMIN_PASS: adm_9f3c1e7b_v3ryS3cret
+      SECRET_KEY: notehub-dev-secret-change-me

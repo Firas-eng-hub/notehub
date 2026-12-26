@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoteHub — Admin inbox</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand__mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v5h5"/><path d="M8.5 13h7M8.5 16.5h5"/></svg></span>
+      <span class="brand__name">Note<b>Hub</b></span>
+      <span class="brand__tag">Admin</span>
+    </a>
+    <div class="topbar__right">
+      <span class="whoami">Moderation queue</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="section-head">
+      <h2>Reported notes</h2>
+      <span class="count" id="count"></span>
+    </div>
+    <div id="reports"></div>
+  </main>
+
+  <script>
+    const box   = document.getElementById('reports');
+    const count = document.getElementById('count');
+    fetch('/api/reports').then(r => r.json()).then(reports => {
+      count.textContent = reports.length + (reports.length === 1 ? ' report' : ' reports');
+      if (!reports.length) {
+        box.innerHTML = '<div class="empty">Nothing reported. Inbox clear.</div>';
+        return;
+      }
+      reports.forEach(rep => {
+        // VULNERABLE (by design): reported title/content concatenated into innerHTML,
+        // rendered in the admin's browser with the admin's session.
+        box.innerHTML +=
+          '<article class="report">' +
+            '<div class="report__meta">' +
+              '<span class="pill">note #' + rep.note_id + '</span>' +
+              '<span>reported by user ' + rep.reporter_id + '</span>' +
+            '</div>' +
+            '<h3>' + rep.title + '</h3>' +
+            '<div class="report__body">' + rep.content + '</div>' +
+          '</article>';
+      });
+    });
+  </script>
+</body>
+</html>

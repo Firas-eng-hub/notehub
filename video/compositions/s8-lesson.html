@@ -1,0 +1,213 @@
+<template>
+<style>
+#root{position:absolute;inset:0}
+
+*{box-sizing:border-box;margin:0;padding:0}
+.stage{position:absolute;inset:0;background:
+  radial-gradient(1400px 800px at 50% -300px,#1f1b16 0%,rgba(31,27,22,0) 70%),#14120f;
+  font-family:Inter,sans-serif;color:#efe9df;overflow:hidden}
+.mono{font-family:"JetBrains Mono",monospace}
+.serif{font-family:"Playfair Display",serif}
+
+/* ---------- browser chrome ---------- */
+.browser{position:absolute;background:#fffdfa;border-radius:14px;overflow:hidden;
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04)}
+.browser__bar{height:52px;background:#ece6dd;display:flex;align-items:center;gap:14px;
+  padding:0 18px;border-bottom:1px solid #ddd4c6}
+.dots{display:flex;gap:9px}.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
+.urlbar{flex:1;height:32px;background:#fffdfa;border:1px solid #ddd4c6;border-radius:8px;
+  display:flex;align-items:center;padding:0 14px;gap:9px;color:#6f6757;font-size:15px}
+.urlbar svg{width:14px;height:14px;flex:none;color:#3ba55d}
+.browser__body{position:absolute;top:52px;left:0;right:0;bottom:0;background:
+  radial-gradient(1200px 600px at 50% -200px,#fffdf9 0%,rgba(255,253,249,0) 70%),#f7f4ef;
+  overflow:hidden}
+
+/* ---------- NoteHub app ---------- */
+.nh{color:#1c1a17;font-family:Inter,sans-serif;height:100%}
+.nh-top{display:flex;align-items:center;justify-content:space-between;
+  padding:18px 34px;background:rgba(247,244,239,.9);border-bottom:1px solid #e7e0d4}
+.nh-brand{display:flex;align-items:center;gap:11px}
+.nh-mark{width:34px;height:34px;border-radius:9px;flex:none;
+  background:linear-gradient(145deg,#c2410c,#9a3412);display:grid;place-items:center;
+  box-shadow:0 2px 6px -1px rgba(154,52,18,.5),inset 0 1px 0 rgba(255,255,255,.3)}
+.nh-mark svg{width:19px;height:19px;color:#fff}
+.nh-name{font-family:"Playfair Display",serif;font-size:24px;font-weight:600}
+.nh-name b{color:#c2410c}
+.nh-tag{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:#9a3412;
+  background:#fbeae0;padding:3px 10px;border-radius:999px;margin-left:4px}
+.nh-who{font-size:15px;color:#6f6757}.nh-who b{color:#1c1a17}
+.nh-wrap{max-width:760px;margin:0 auto;padding:30px 34px}
+.nh-composer{background:#fffdfa;border:1px solid #e7e0d4;border-radius:12px;padding:18px;
+  display:grid;gap:11px;box-shadow:0 8px 24px -12px rgba(28,26,23,.18)}
+.nh-inp{border:1px solid #e7e0d4;border-radius:9px;padding:12px 13px;background:#fffefb;
+  font-size:16px;font-weight:600;color:#1c1a17;font-family:Inter}
+.nh-inp.area{font-weight:400;min-height:70px;font-size:15px}
+.nh-inp.focus{border-color:#c2410c;box-shadow:0 0 0 3px #fbeae0;outline:none}
+.nh-inp.ph{color:#9c9484;font-weight:400}
+.nh-cbar{display:flex;align-items:center;justify-content:space-between}
+.nh-hint{font-size:13px;color:#6f6757}
+.nh-btn{font-size:15px;font-weight:600;border-radius:9px;padding:10px 18px;border:1px solid transparent;cursor:pointer}
+.nh-btn.pri{color:#fff;background:linear-gradient(180deg,#d1490f,#c2410c);
+  box-shadow:0 1px 2px rgba(154,52,18,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+.nh-btn.ghost{color:#1c1a17;background:#fffdfa;border-color:#e7e0d4;font-size:14px;padding:8px 14px}
+.nh-btn.link{background:none;border:none;color:#6f6757;padding:7px 9px;font-size:14px}
+.nh-sec{display:flex;align-items:baseline;justify-content:space-between;margin:30px 2px 14px}
+.nh-sec h2{font-family:"Playfair Display",serif;font-size:21px;font-weight:600}
+.nh-count{font-size:14px;color:#6f6757}
+.nh-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:15px}
+.nh-note{background:#fffdfa;border:1px solid #e7e0d4;border-left:3px solid #c2410c;
+  border-radius:12px;box-shadow:0 8px 24px -12px rgba(28,26,23,.18);padding:15px 17px;
+  display:flex;flex-direction:column;gap:8px;min-height:118px}
+.nh-note h3{font-family:"Playfair Display",serif;font-size:18px;font-weight:600}
+.nh-note p{color:#35312b;font-size:15px;flex:1}
+.nh-foot{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.nh-id{font-size:12px;color:#6f6757;font-variant-numeric:tabular-nums}
+.nh-report{background:#fffdfa;border:1px solid #e7e0d4;border-radius:12px;
+  box-shadow:0 8px 24px -12px rgba(28,26,23,.18);padding:17px 19px;margin-bottom:14px}
+.nh-rmeta{font-size:13px;color:#6f6757;display:flex;gap:9px;align-items:center}
+.nh-pill{background:#fbeae0;color:#9a3412;padding:2px 9px;border-radius:999px;font-weight:600}
+.nh-report h3{font-family:"Playfair Display",serif;font-size:19px;margin:9px 0 7px}
+.nh-rbody{color:#35312b;font-size:15px}
+.nh-empty{text-align:center;color:#6f6757;padding:46px 16px;border:1px dashed #e7e0d4;
+  border-radius:12px;background:#fffdf9}
+/* login */
+.nh-login{height:100%;display:grid;place-items:center}
+.nh-lcard{width:420px;background:#fffdfa;border:1px solid #e7e0d4;border-radius:16px;
+  box-shadow:0 20px 50px -20px rgba(28,26,23,.3);padding:34px 32px}
+.nh-lhead{text-align:center;margin-bottom:24px}
+.nh-lsub{color:#6f6757;font-size:15px;margin-top:12px}
+.nh-field{margin-bottom:14px}
+.nh-field label{display:block;font-size:12px;font-weight:600;color:#6f6757;margin:0 2px 6px;
+  text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- terminal ---------- */
+.term{position:absolute;background:#0d0b09;border-radius:12px;overflow:hidden;
+  box-shadow:0 40px 120px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.05)}
+.term__bar{height:40px;background:#17140f;display:flex;align-items:center;gap:12px;
+  padding:0 15px;border-bottom:1px solid #26211a}
+.term__title{color:#b4ab98;font-size:16px;font-family:"JetBrains Mono",monospace}
+.term__body{padding:20px 24px;font-family:"JetBrains Mono",monospace;font-size:21px;
+  line-height:1.55;color:#d7d0c2;white-space:pre-wrap;word-break:break-word}
+.term__body .k{color:#7ea7ff}.term__body .s{color:#9ece6a}.term__body .n{color:#e0af68}
+.term__body .d{color:#8f8671}.term__body .p{color:#6ee7a0}
+.term__body .hl{background:rgba(240,192,0,.22);border-radius:4px;padding:1px 4px;color:#f5e6a8}
+.term__body .leak{background:rgba(180,35,24,.2);color:#ff9d93;border-radius:4px;padding:1px 4px}
+.blur{filter:blur(7px)}
+
+/* ---------- devtools ---------- */
+.dev{position:absolute;background:#1a1712;border-left:1px solid #2a241c;overflow:hidden;
+  font-family:"JetBrains Mono",monospace;font-size:20px;color:#d7d0c2}
+.dev__tabs{height:44px;display:flex;align-items:center;gap:24px;padding:0 18px;
+  border-bottom:1px solid #2a241c;color:#a79d8b;font-size:17px}
+.dev__tabs .on{color:#efe9df;border-bottom:2px solid #c2410c;height:44px;display:flex;align-items:center}
+.dev__row{display:flex;gap:18px;padding:10px 18px;border-bottom:1px solid #221d16;font-size:19px}
+.dev__row .m{color:#7ea7ff;width:58px}.dev__row .st{width:52px}
+.ok{color:#6ee7a0}.err{color:#ff6b5e}
+.dev__json{padding:16px 20px;color:#9ece6a;white-space:pre-wrap;font-size:20px;line-height:1.55}
+
+/* ---------- subtitle band ---------- */
+.sub{position:absolute;left:50%;bottom:64px;transform:translateX(-50%);max-width:1360px;
+  text-align:center;background:rgba(10,8,6,.82);color:#f3ede2;font-size:28px;line-height:1.4;
+  padding:16px 30px;border-radius:14px;font-weight:450;backdrop-filter:blur(4px);
+  box-shadow:0 10px 40px -10px rgba(0,0,0,.6)}
+.sub b{color:#f0c86a;font-weight:650}
+.sub .danger{color:#ff9d93;font-weight:650}
+
+/* ---------- callouts / annotations ---------- */
+.callout{position:absolute;background:#c2410c;color:#fff;font-size:20px;font-weight:650;
+  padding:9px 16px;border-radius:10px;box-shadow:0 10px 30px -8px rgba(0,0,0,.6);white-space:nowrap}
+.callout.dark{background:#17140f;border:1px solid #c2410c;color:#f3c9b3}
+.ring{position:absolute;border:3px solid #c2410c;border-radius:12px;
+  box-shadow:0 0 0 6px rgba(194,65,12,.18)}
+.lead{position:absolute;height:2px;background:#c2410c;transform-origin:left center}
+
+/* ---------- cards / diagram ---------- */
+.card{position:absolute;background:#17140f;border:1px solid #2a241c;border-radius:16px;
+  padding:30px 34px;box-shadow:0 30px 90px -30px rgba(0,0,0,.7)}
+.card h3{font-family:"Playfair Display",serif;font-size:30px;margin-bottom:18px}
+.crow{display:flex;align-items:center;gap:14px;font-size:22px;padding:9px 0}
+.crow .lbl{flex:1;color:#cdc6b8}.crow .v{font-weight:650}
+.crow .good{color:#6ee7a0}.crow .bad{color:#ff6b5e}
+.node{position:absolute;background:#1d1912;border:1px solid #342c20;border-radius:12px;
+  padding:14px 20px;font-size:20px;color:#efe9df;text-align:center;line-height:1.3}
+.node.hot{border-color:#c2410c;background:#241a12;color:#f3c9b3}
+.arrow{position:absolute;width:2px;background:#5a4e3c}
+.arrow:after{content:"";position:absolute;bottom:-1px;left:-5px;border:6px solid transparent;
+  border-top-color:#5a4e3c}
+.titlecard{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+
+
+#s8-card{position:absolute;left:280px;top:110px;width:1360px;opacity:0}
+.s8-col h3{font-family:"Playfair Display",serif;font-size:30px;margin-bottom:6px}
+.s8-ok h3{color:#6ee7a0}.s8-bad h3{color:#ff6b5e}
+.s8-row{display:flex;align-items:center;gap:16px;font-size:23px;padding:9px 0;opacity:0}
+.s8-row .lbl{flex:1;color:#cdc6b8}.s8-row .v{font-weight:650}
+.s8-row .g{color:#6ee7a0}.s8-row .b{color:#ff6b5e}
+.s8-sub{color:#8f8671;font-size:19px;padding:2px 0 2px 24px;font-family:"JetBrains Mono",monospace;opacity:0}
+.s8-divider{height:1px;background:#2a241c;margin:22px 0}
+#s8-statement{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0}
+#s8-statement .q{font-family:"Playfair Display",serif;font-size:46px;line-height:1.3;max-width:1400px;color:#f3ede2}
+#s8-statement .q b{color:#e8662f}
+#s8-statement .k{font-size:24px;color:#9a917f;margin-top:34px;max-width:1100px;line-height:1.5}
+</style>
+<div id="root" data-composition-id="s8-lesson" data-width="1920" data-height="1080">
+
+  <div class="stage"></div>
+  <div class="card" id="s8-card" style="padding:40px 54px">
+    <div class="s8-col s8-ok"><h3>What was NOT broken</h3>
+      <div class="s8-row" id="s8-r1"><span class="lbl">Backend authorization</span><span class="v g">✓  correct</span></div>
+      <div class="s8-row" id="s8-r2"><span class="lbl">Session cookie</span><span class="v g">✓  HttpOnly</span></div>
+      <div class="s8-row" id="s8-r3"><span class="lbl">Direct object access</span><span class="v g">✓  not available</span></div>
+      <div class="s8-row" id="s8-r4"><span class="lbl">Query-param trust</span><span class="v g">✓  not trusted</span></div>
+    </div>
+    <div class="s8-divider"></div>
+    <div class="s8-col s8-bad"><h3>What WAS broken</h3>
+      <div class="s8-row" id="s8-r5"><span class="lbl">Render layer</span><span class="v b">✗  innerHTML, unescaped</span></div>
+      <div class="s8-sub" id="s8-s1">→ notes.html &nbsp;(self-XSS surface)</div>
+      <div class="s8-sub" id="s8-s2">→ inbox.html &nbsp;(admin-XSS surface)</div>
+    </div>
+  </div>
+  <div id="s8-statement">
+    <div><div class="q">XSS isn't running JavaScript on someone else's page.<br>It's running JavaScript with someone else's <b>privileges</b>.</div>
+    <div class="k">The correct backend authorization was exactly what made stored XSS the only viable path.</div></div>
+  </div>
+  <div class="clip" id="s8-subhost" data-start="0" data-duration="60" data-track-index="9" style="pointer-events:none">
+    <div class="sub subline" id="s8-sub0" style="opacity:0">What I did <b>not</b> do: break the backend, steal a cookie, bypass authz.</div>
+    <div class="sub subline" id="s8-sub1" style="opacity:0">Every server-side check was <b>correct</b> — that's the point.</div>
+    <div class="sub subline" id="s8-sub2" style="opacity:0">The vulnerability was in the <b>render layer</b>. innerHTML, twice.</div>
+    <div class="sub subline" id="s8-sub3" style="opacity:0">The backend's correctness didn't prevent the attack…</div>
+    <div class="sub subline" id="s8-sub4" style="opacity:0">…it <b>selected</b> it.</div>
+    <div class="sub subline" id="s8-sub5" style="opacity:0">XSS isn't running JS on someone else's page.</div>
+    <div class="sub subline" id="s8-sub6" style="opacity:0">It's running JS with someone else's <b>privileges</b>.</div>
+  </div>
+</div>
+<script>
+(function(){
+const tl = gsap.timeline({paused:true});
+
+tl.fromTo("#s8-card",{opacity:0,y:18},{opacity:1,y:0,duration:0.5,ease:"power3.out"},0.6);
+tl.fromTo(["#s8-r1","#s8-r2","#s8-r3","#s8-r4"],{opacity:0,x:-10},{opacity:1,x:0,duration:0.35,stagger:0.45},2.0);
+tl.fromTo("#s8-r5",{opacity:0,x:-10},{opacity:1,x:0,duration:0.4},17.0);
+tl.fromTo(["#s8-s1","#s8-s2"],{opacity:0,x:-10},{opacity:1,x:0,duration:0.35,stagger:0.4},19.0);
+tl.to("#s8-card",{opacity:0,y:-16,duration:0.6,ease:"power2.in"},37.5);
+tl.fromTo("#s8-statement",{opacity:0,y:18},{opacity:1,y:0,duration:0.7,ease:"power3.out"},38.5);
+tl.fromTo("#s8-sub0",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},1);
+tl.to("#s8-sub0",{opacity:0,duration:0.22,ease:"power2.in"},5.78);
+tl.fromTo("#s8-sub1",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},8);
+tl.to("#s8-sub1",{opacity:0,duration:0.22,ease:"power2.in"},12.38);
+tl.fromTo("#s8-sub2",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},16);
+tl.to("#s8-sub2",{opacity:0,duration:0.22,ease:"power2.in"},20.98);
+tl.fromTo("#s8-sub3",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},25);
+tl.to("#s8-sub3",{opacity:0,duration:0.22,ease:"power2.in"},30.38);
+tl.fromTo("#s8-sub4",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},32);
+tl.to("#s8-sub4",{opacity:0,duration:0.22,ease:"power2.in"},35.78);
+tl.fromTo("#s8-sub5",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},40);
+tl.to("#s8-sub5",{opacity:0,duration:0.22,ease:"power2.in"},45.18);
+tl.fromTo("#s8-sub6",{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:"power3.out"},47);
+tl.to("#s8-sub6",{opacity:0,duration:0.22,ease:"power2.in"},53.78);
+
+window.__timelines["s8-lesson"] = tl;
+})();
+</script>
+</template>
