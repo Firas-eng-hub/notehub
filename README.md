@@ -1,5 +1,9 @@
 # NoteHub — a stored-XSS CTF lab
 
+**▶ Watch the walkthrough:** <https://notehub-gules.vercel.app> · **Repo:** <https://github.com/Firas-eng-hub/notehub>
+
+> An educational lab. The app is deliberately vulnerable — run it only on your own machine.
+
 A personal notes app whose database is a plain JSON file (`db.json`). One user —
 the **admin** — keeps a private note full of **production secrets** (DB URL, a live
 Stripe key, a recovery code). You have the **student**
